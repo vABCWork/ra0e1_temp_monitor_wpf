@@ -1,0 +1,244 @@
+﻿<Window x:Class="ra0e1_reflow.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ra0e1_reflow"
+        xmlns:wpf="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+        mc:Ignorable="d"
+        ResizeMode="CanResizeWithGrip" 
+        Title="Temperature Monitor(RA0E1-FT260)" Height="800" Width="900" FontSize="14" FontFamily="MS UI Gothic"  Background="#fcfcfc" Foreground="#333333" >
+    <Grid>
+        <Grid.Resources>
+            <Style TargetType="Button">
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Width" Value="100"/>
+                <Setter Property="Margin" Value="10" />
+                <Setter Property="BorderBrush" Value="#a6a6a6" />
+                <Setter Property="Foreground" Value="#333333" />
+                <Setter Property="Background" Value="#fcfcfc"/>
+            </Style>
+        </Grid.Resources>
+
+        <!--　カラム Grid 横方向の大きさ指定。 "AUTO"は、横幅を変更するGridSplitterの部分  -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" MinWidth="100" />
+            <ColumnDefinition Width="AUTO"/>
+            <ColumnDefinition Width="1*" MinWidth="100" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Grid 行方向の大きさ指定 "AUTO"は、高さを変更する GridSplitterの部分-->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"  MinHeight="100" />
+            <RowDefinition Height="AUTO"  />
+            <RowDefinition Height="0.9*" MinHeight="100" />
+        </Grid.RowDefinitions>
+
+        <!--横幅を変更する GridSplitter-->
+        <GridSplitter Grid.Row="0" Grid.Column="1"   Grid.RowSpan="5" Width="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Gainsboro"/>
+
+        <!--高さを変更する GridSplitter-->
+        <GridSplitter Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Gainsboro"/>
+
+        <!-- Scott Plotの配置 -->
+        <wpf:WpfPlot Name="wpfPlot_Trend"  Grid.Row="0" Grid.Column="0" Margin="10,10,10,10"  />
+
+
+        <!--　スタックパネル (row=2,col=0)　送信ボタンを配置-->
+        <!-- row= 1 には、Gridsplitterが配置されている -->
+        <StackPanel Grid.Row="2" Grid.Column="0"  Margin="0">
+            <StackPanel Orientation="Horizontal"  Margin="1,10,0,0">
+                <Label Content="Monitor:" Margin="0,10,0,10"/>
+                <Button Content="Start"   Click="Start_Monitor_Button_Click" />
+                <Button Content="Stop"   Click="Stop_Monitor_Button_Click" />
+                <Button Content="Test Send"  Click="Test_Send_Button_Click" Margin="40,0,0,0"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"  Margin="1,10,0,0">
+                <Label Content="Data   :" Margin="0,10,0,10"/>
+                <Button Content="Save"   Click="Save_Button_Click"/>
+                <Button Content="Clear"   Click="Clear_Button_Click"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"  Margin="1,10,0,0">
+                <Button Content="History"   Margin="60,10,0,10"  Click="History_Button_Click" />
+            </StackPanel>
+
+        </StackPanel>
+        <!-- col= 1 には、Gridsplitterが配置されている -->
+        <StackPanel Grid.Row="0" Grid.Column="2"  Margin="10,10,10,10">
+            <StackPanel.Resources>
+                <Style TargetType="Label">
+                    <Setter Property="Padding" Value="0" />
+                </Style>
+            </StackPanel.Resources>
+            <StackPanel Orientation="Horizontal">
+                <CheckBox x:Name="PV_CheckBox" Margin="8,0,8,2" IsChecked="True"  Checked="CH_N_Show" Unchecked="CH_N_Hide"/>
+                <Label  Content ="PV:" Margin="0,0,0,0"/>
+                <TextBox x:Name="PV_TextBox" Text="---"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                <Label  Content ="[℃]" Margin="10,0,0,0"/>
+            </StackPanel>
+
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                <CheckBox x:Name="SV_CheckBox" Margin="8,0,8,2" IsChecked="True"  Checked="CH_N_Show" Unchecked="CH_N_Hide"/>
+                <Label Content ="SV:" Margin="0,0,0,0"/>
+                <TextBox x:Name="SV_TextBox" Text="---"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                <Label  Content ="[℃]" Margin="10,0,0,0"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                <CheckBox x:Name="MV_CheckBox" Margin="8,0,8,2" IsChecked="True"  Checked="CH_N_Show" Unchecked="CH_N_Hide"/>
+                <Label Content ="MV:" Margin="0,0,0,0"/>
+                <TextBox x:Name="MV_TextBox" Text="---"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                <Label  Content ="[%]" Margin="10,0,0,0"/>
+            </StackPanel>
+
+
+       
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="Run/Stop:" Margin="0,2,0,0" />
+                    <TextBox x:Name="Run_Stop_TextBox" Text="---"  Margin="0,2,0,0" IsReadOnly="True" BorderThickness="0" />
+                    <Label Content="Auto/Manual:" Margin="30,2,0,0" />
+                    <TextBox x:Name="Auto_Manual_TextBox" Text="---"  Margin="0,2,0,0" IsReadOnly="True" BorderThickness="0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,0"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                   
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,0"/>
+
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="Manual MV:" Margin="0,0,0,0" />
+                    <TextBox x:Name="Manual_MV_TextBox" Text="---" Margin="0,0,0,0"  IsReadOnly="True" BorderThickness="0" />
+                    <Label Content="[%]" Margin="0,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="70,20,0,0">
+                    <Label Content ="Kp:" Margin="0,0,0,0"/>
+                    <TextBox x:Name="Kp_TextBox" Text="--"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+
+                    <Label Content ="Ti:" Margin="10,0,0,0"/>
+                    <TextBox x:Name="Ti_TextBox" Text="--"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                    <Label  Content ="[sec]" Margin="0,0,0,0"/>
+
+                    <Label Content ="Td:" Margin="10,0,0,0"/>
+                    <TextBox x:Name="Td_TextBox" Text="--"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                    <Label  Content ="[sec]" Margin="0,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="SV:" Margin="0,2,0,0" />
+                    <TextBox x:Name="Write_SV_TextBox" Text="   " Margin="0,2,0,0"  IsReadOnly="False" BorderThickness="0.5" />
+                    <Label Content="[℃]" Margin="0,2,0,0"/>
+
+                    <Label Content="Kp:" Margin="10,2,0,0" />
+                    <TextBox x:Name="Write_Kp_TextBox" Text="   " Margin="0,2,0,0"  IsReadOnly="False" BorderThickness="0.5" />
+                    <Label Content="Ti:" Margin="10,2,0,0" />
+                    <TextBox x:Name="Write_Ti_TextBox" Text="   " Margin="0,2,0,0"  IsReadOnly="False" BorderThickness="0.5" />
+                    <Label Content="[sec]" Margin="0,2,0,0"/>
+                    <Label Content="Td:" Margin="10,2,0,0" />
+                    <TextBox x:Name="Write_Td_TextBox" Text="   " Margin="0,2,0,0"  IsReadOnly="False" BorderThickness="0.5" />
+                    <Label Content="[sec]" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                    <Button x:Name="Write_Para_Button" Content="Write" Click="Write_Para_Button_Click" Margin="150,10,0,0"/>
+                </StackPanel>
+            
+            
+            
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Label Content="SLG1: 0x28" Margin="0,2,0,0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                <CheckBox x:Name="SLG1_CH0_CheckBox" Margin="8,0,8,2" IsChecked="True"  Checked="CH_N_Show" Unchecked="CH_N_Hide"/>
+                <Label Content="CH0:" Margin="0,0,0,0" />
+                <TextBox x:Name="SLG1_Ch0_TextBox" Text="---"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                <Label  Content ="[℃]" Margin="0,0,0,0"/>
+                </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                <CheckBox x:Name="SLG1_CH1_CheckBox" Margin="8,0,8,2" IsChecked="True"  Checked="CH_N_Show" Unchecked="CH_N_Hide"/>
+                <Label Content="CH1:" Margin="0,0,0,0" />
+                <TextBox x:Name="SLG1_Ch1_TextBox" Text="---"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                <Label  Content ="[℃]" Margin="0,0,0,0"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                <CheckBox x:Name="SLG1_CH3_CheckBox" Margin="8,0,8,2" IsChecked="True"  Checked="CH_N_Show" Unchecked="CH_N_Hide"/>
+                <Label Content="CH3:" Margin="0,0,0,0" />
+                <TextBox x:Name="SLG1_Ch3_TextBox" Text="---"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                <Label  Content ="[℃]" Margin="0,0,0,0"/>
+             </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                <Label  Content ="(CH3: Thermistor, Cold junction)" Margin="0,0,0,0"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Label Content="SLG2: 0x30" Margin="0,2,0,0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                <CheckBox x:Name="SLG2_CH0_CheckBox" Margin="8,0,8,2" IsChecked="True"  Checked="CH_N_Show" Unchecked="CH_N_Hide"/>
+                <Label Content="CH0:" Margin="0,0,0,0" />
+                <TextBox x:Name="SLG2_Ch0_TextBox" Text="---"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                <Label  Content ="[℃]" Margin="0,0,0,0"/>
+                </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                <CheckBox x:Name="SLG2_CH1_CheckBox" Margin="8,0,8,2" IsChecked="True"  Checked="CH_N_Show" Unchecked="CH_N_Hide"/>
+                <Label Content="CH1:" Margin="0,0,0,0" />
+                <TextBox x:Name="SLG2_Ch1_TextBox" Text="---"  Margin="0,0,0,0" IsReadOnly="True" BorderThickness="0"/>
+                <Label  Content ="[℃]" Margin="0,0,0,0"/>
+            </StackPanel>
+
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Label Content="Memo:" Margin="10,6,0,0" />
+                <TextBox x:Name="DataMemoTextBox" Text="xxxxxx      "   IsReadOnly="False" BorderThickness="1" Margin="4,6,0,0"/>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Grid.Column="2">
+            <StackPanel Orientation="Vertical" Margin="0,0,0,0">
+             
+                <StackPanel Orientation="Vertical" Margin="5,5,0,0">
+                    <TextBlock Text="Send Data{Hex]:" Margin="0,0,0,0"/>
+                    <TextBox x:Name="SndTextBox0"   IsReadOnly="True" BorderThickness="1"  Margin ="0,0,12,0" Text=""/>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" Margin="5,5,0,0">
+                    <TextBlock Text="Receive Data[Hex]:" Margin="0,0,0,0" />
+                    <TextBox x:Name="RcvTextBox0"   IsReadOnly="True" BorderThickness="1"  Margin ="0,1,12,0" Text=""/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="5,10,0,0">
+                    <TextBlock Text="UART:"/>
+                    <TextBox x:Name="BaudRateTextBox" IsReadOnly="True" BorderThickness="0"  Margin ="5,0,2,0" Text =""/>
+                    <TextBlock Text="[bps]"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="5,10,0,0">
+                    <TextBlock Text="8bit data, 1-stop, none-parity" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5,10,0,0">
+                    <TextBlock Text="Rcv Data number:"/>
+                    <TextBox x:Name="RcvDataNumTextBox"   IsReadOnly="True" BorderThickness="1"  Margin ="0,0,2,0" Text =""/>
+                </StackPanel>
+                 
+                <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
+                    <TextBlock Text="Que Data number:"/>
+                    <TextBox x:Name="QueDataNumTextBox"   IsReadOnly="True" BorderThickness="1"  Margin ="0,0,2,0" Text =""/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
+                    <TextBlock Text="Read Data number:"/>
+                    <TextBox x:Name="ReadDataNumTextBox"   IsReadOnly="True" BorderThickness="1"  Margin ="0,0,2,0" Text =""/>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
+                    <TextBlock Text="Alarm:"/>
+                    <TextBox x:Name="AlarmTextBox"   IsReadOnly="True" BorderThickness="1"  Margin ="0,0,2,0" Text =""/>
+                </StackPanel>
+
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
