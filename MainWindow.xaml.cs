@@ -1356,7 +1356,7 @@ namespace ra0e1_reflow
 
                 try
                 {
-                    System.IO.StreamWriter sw = new System.IO.StreamWriter(path, false, System.Text.Encoding.Default);
+                    System.IO.StreamWriter sw = new System.IO.StreamWriter(path, false, System.Text.Encoding.GetEncoding("Shift-JIS"));
 
                     str_one_line = DataMemoTextBox.Text; // メモ欄
                     sw.WriteLine(str_one_line);         // 1行保存

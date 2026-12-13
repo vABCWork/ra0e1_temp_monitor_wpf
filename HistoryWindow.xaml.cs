@@ -48,7 +48,7 @@ namespace ra0e1_reflow
         public HistoryWindow()
         {
             InitializeComponent();
-
+       
             historyData_file_list = new List<HistoryData>(); // ファイルからの読み出し時に使用
         }
 
